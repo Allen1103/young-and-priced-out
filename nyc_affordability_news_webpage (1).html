@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Young and Priced Out: Why NYC Is Becoming Unaffordable for Early-Career Adults</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111111;
+      --muted:#555555;
+      --rule:#e2e2e2;
+      --accent:#0a58ca;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* NYT-inspired masthead */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:#fff;
+      border-bottom:1px solid var(--rule);
+    }
+    .topbar-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 10px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .nyt-left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing:.02em;
+    }
+    .nyt-logo{
+      text-align:center;
+      font-weight:900;
+      letter-spacing:-.02em;
+      font-size: 20px;
+      line-height:1;
+      font-family: "Old English Text MT", Georgia, "Times New Roman", Times, serif;
+    }
+    .nyt-right{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .nyt-nav{
+      border-top:1px solid var(--rule);
+      border-bottom:1px solid var(--rule);
+      background:#fff;
+    }
+    .nyt-nav-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 8px 18px;
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      font-size: 12px;
+      color: #333;
+    }
+    .nyt-nav-inner span{cursor:default}
+
+    .wrap{max-width: var(--max); margin: 0 auto; padding: 22px 18px 60px;}
+
+    .hero{
+      padding: 0;
+      border:0;
+      background: transparent;
+      box-shadow:none;
+    }
+    .kicker{
+      display:inline-block;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      font-weight:700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing:.08em;
+      color:#333;
+      border-left: 4px solid #111;
+      padding-left: 10px;
+      margin: 6px 0 10px;
+    }
+    h1{
+      margin: 6px 0 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      font-weight: 700;
+    }
+    .subhead{
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 20px);
+      max-width: 75ch;
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    .meta{
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap: 8px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 0;
+      margin: 14px 0 18px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    .meta strong{color:#111}
+
+    .coursebox{
+      border: 1px solid var(--rule);
+      padding: 12px 14px;
+      margin: 0 0 18px;
+      background: #fafafa;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      font-size: 13px;
+      color: #222;
+    }
+    .coursebox b{font-weight:700}
+    .coursebox .row{display:flex; flex-wrap:wrap; gap: 8px 18px;}
+    .coursebox .row div{white-space:nowrap}
+
+    .grid{
+      margin-top: 10px;
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 22px;
+      align-items:start;
+    }
+
+    .card{
+      border:0;
+      background: transparent;
+      border-radius:0;
+      padding: 0;
+      box-shadow:none;
+    }
+
+    .article{
+      max-width: 75ch;
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+    }
+
+    .article p{margin: 0 0 14px}
+    .article h2{
+      margin: 22px 0 10px;
+      font-size: 18px;
+      letter-spacing: -.01em;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    .article hr{
+      border:0;
+      border-top: 1px solid var(--rule);
+      margin: 18px 0;
+    }
+
+    .pull{
+      margin: 18px 0 18px;
+      padding: 12px 14px;
+      border-left: 3px solid #111;
+      background: #f7f7f7;
+      color: #111;
+      font-style: italic;
+      font-size: 16px;
+    }
+
+    .sidebar{
+      position: sticky;
+      top: 96px;
+      border-left: 1px solid var(--rule);
+      padding-left: 18px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    .sidebar h3{
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing:.10em;
+      color: #333;
+    }
+
+    .stat{
+      border-top: 1px solid var(--rule);
+      padding: 12px 0;
+      margin: 0;
+    }
+    .stat:first-of-type{border-top:0}
+    .stat .num{
+      font-weight:800;
+      font-size: 26px;
+      letter-spacing:-.02em;
+      color:#111;
+    }
+    .stat .label{color: var(--muted); font-size: 13px; margin-top: 2px; line-height:1.35}
+
+    .tagrow{display:flex; flex-wrap:wrap; gap: 8px; margin-top: 10px;}
+    .tag{
+      font-size: 12px;
+      color: #111;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: #fff;
+    }
+
+    .sources{
+      margin-top: 18px;
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    .sources ul{margin: 10px 0 0; padding-left: 18px}
+
+    .footer{
+      max-width: var(--max);
+      margin: 34px auto 0;
+      padding: 18px;
+      color: #666;
+      font-size: 12px;
+      text-align:center;
+      border-top: 1px solid var(--rule);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    @media (max-width: 900px){
+      .grid{grid-template-columns: 1fr;}
+      .sidebar{position:relative; top:auto; border-left:0; padding-left:0; border-top:1px solid var(--rule); padding-top:16px;}
+      .article{max-width: 100%;}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nyt-left">
+        <span id="today">Today</span>
+        <span aria-hidden="true">•</span>
+        <span>New York</span>
+      </div>
+      <div class="nyt-logo" aria-label="Site name">The New York Student Times</div>
+      <div class="nyt-right">
+        <span>Subscribe</span>
+        <span>Log In</span>
+      </div>
+    </div>
+    <div class="nyt-nav" role="navigation" aria-label="Section navigation">
+      <div class="nyt-nav-inner">
+        <span>NYC</span>
+        <span>Housing</span>
+        <span>Economy</span>
+        <span>Education</span>
+        <span>Opinion</span>
+        <span>Data</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">NEW YORK CITY HOUSING</div>
+      <h1>Young and Priced Out: Why NYC Is Becoming Unaffordable for Early-Career Adults</h1>
+      <p class="subhead">
+        Rent increases, shrinking affordable housing, and uneven wage growth are reshaping what it means to start a career in New York City.
+      </p>
+
+      <div class="coursebox" role="note" aria-label="Professor required details">
+        <div class="row">
+          <div><b>Course:</b> ENG 101</div>
+          <div><b>Professor:</b> Irene Chrysafi</div>
+          <div><b>Assignment:</b> Genre Remix Project (News Webpage)</div>
+          <div><b>College:</b> John Jay College</div>
+        </div>
+        <div style="margin-top:6px; color:#444;"></div>
+      </div>
+
+      <div class="meta">
+        <div><strong>By</strong> Allenjoel Perez</div>
+        <div><strong>Section</strong> Housing</div>
+        <div><strong>Published</strong> <span id="pubdate">December 2025</span></div>
+        <div><strong>Read time</strong> 2-3 minutes</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card article">
+        <p>
+          New York City has always sold itself as a place where ambition pays off. But for many early‑career adults, the city’s cost of living is turning that promise into a daily math problem:
+          pay rent, cover essentials, and hope there’s something left to save.
+        </p>
+
+        <p>
+          Over the last decade, housing costs rose sharply while income growth lagged behind. That gap matters most for people just entering the workforce—recent graduates and young professionals
+          who are still building experience, earning power, and stability.
+        </p>
+
+        <div class="pull">
+          “Even full‑time work doesn’t always translate into financial independence when rent takes a major share of a paycheck.”
+        </div>
+
+        <h2>Why the crisis keeps growing</h2>
+        <p>
+          Researchers point to a long decline in genuinely affordable housing. Policy changes, deregulation, and the loss of protected units reduced the supply of low‑cost apartments, while market‑rate development expanded.
+          Rent stabilization helps some tenants avoid extreme spikes, but it does not cover everyone—especially younger renters trying to move out for the first time.
+        </p>
+
+        <h2>What it looks like for young adults</h2>
+        <p>
+          For early‑career adults, the impacts show up in everyday decisions: taking a second job, delaying moving out, living with multiple roommates, or staying in unstable housing.
+          When money is tight, career-building options—like internships, graduate school, or switching industries—become harder to pursue.
+        </p>
+
+        <h2>Career consequences beyond the paycheck</h2>
+        <p>
+          High rent can push workers farther from job centers, leading to longer commutes and fewer opportunities to network or upskill. Over time, those trade‑offs can shape who advances and who remains stuck.
+          The affordability crisis is not just a housing story—it’s a workforce story.
+        </p>
+
+        <hr />
+
+        <h2>What could help</h2>
+        <p>
+          Many proposals focus on expanding truly affordable housing, strengthening tenant protections, and aligning “affordable” unit pricing with what New Yorkers actually earn.
+          Support for young workers—through wage growth, job training, and pathways into stable employment—can also reduce the pressure that makes independence feel out of reach.
+        </p>
+
+        <p>
+          New York City is still a place of opportunity—but if young adults cannot afford to live here while building their careers, the city risks losing the next generation of talent.
+        </p>
+
+        <div class="sources">
+          <strong>Sources used for reporting (research-based):</strong>
+          <ul>
+            <li>Elmedni (2018) on NYC affordable housing plans</li>
+            <li>Kadi & Ronald (2016) on policy reform and affordability</li>
+            <li>Zapatka & de Castro Galvão (2022/2023) on rent stabilization</li>
+            <li>New York State Office of the State Comptroller (2024), Report 17‑2024</li>
+            <li>Robin Hood Foundation & Columbia University (2024), Poverty Tracker spotlight</li>
+          </ul>
+        </div>
+      </article>
+
+      <aside class="card sidebar" aria-label="Sidebar">
+        <h3>Key numbers</h3>
+
+        <div class="stat">
+          <div class="num">68%+</div>
+          <div class="label">Housing cost increase in NYC since 2011 (NY State Comptroller, 2024)</div>
+        </div>
+
+        <div class="stat">
+          <div class="num">53%</div>
+          <div class="label">NYC renters considered rent‑burdened (NY State Comptroller, 2024)</div>
+        </div>
+
+        <div class="stat">
+          <div class="num">1 in 4</div>
+          <div class="label">Young adults in NYC living in poverty (Poverty Tracker, 2024)</div>
+        </div>
+
+        <h3 style="margin-top:18px;">Quick takeaways</h3>
+        <div class="tagrow">
+          <span class="tag">Rent outpaces wages</span>
+          <span class="tag">Fewer affordable units</span>
+          <span class="tag">Longer commutes</span>
+          <span class="tag">Delayed milestones</span>
+          <span class="tag">Career mobility limited</span>
+        </div>
+
+        <h3 style="margin-top:18px;">If you’re presenting</h3>
+        <p style="color:var(--muted); font-size:14px; margin:10px 0 0;">
+          Read the headline + subhead, then explain the “Key numbers” and summarize each section in one sentence.
+          That’s a clean 3–5 minute presentation.
+        </p>
+      </aside>
+    </section>
+
+    <div class="footer">
+      This is a student-created news-style webpage for an ENG 101 genre remix project. Data and claims are drawn from the listed research sources.
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      // Date line like a news site
+      const todayEl = document.getElementById('today');
+      if(todayEl){
+        const d = new Date();
+        const weekday = d.toLocaleString(undefined, { weekday: 'long' });
+        const month = d.toLocaleString(undefined, { month: 'long' });
+        const day = d.getDate();
+        const year = d.getFullYear();
+        todayEl.textContent = `${weekday}, ${month} ${day}, ${year}`;
+      }
+
+      // Publication month/year below byline
+      const el = document.getElementById('pubdate');
+      if(el){
+        const d = new Date();
+        const month = d.toLocaleString(undefined, { month: 'long' });
+        const year = d.getFullYear();
+        el.textContent = `${month} ${year}`;
+      }
+    })();
+  </script>
+</body>
+</html>
